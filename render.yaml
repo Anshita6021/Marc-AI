@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: marc-ai
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT app:app"
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: DEMO_MODE
+        value: "false"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        value: admin@marcai.local
+      - key: SEED_ADMIN_PASSWORD
+        generateValue: true
+      - key: SEED_DEMO_EMAIL
+        value: demo@marcai.local
+      - key: SEED_DEMO_PASSWORD
+        generateValue: true

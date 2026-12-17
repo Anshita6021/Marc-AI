@@ -19,8 +19,8 @@ def about():
 @bp.get("/demo")
 def demo():
     if not current_app.config["DEMO_MODE"]:
-        flash("The demo workspace is currently disabled.", "error")
-        return redirect(url_for("auth.login"))
+        flash("Create an account to start your workspace.", "info")
+        return redirect(url_for("auth.register"))
     demo_user = query(
         "SELECT id,role FROM users WHERE email=%s AND is_active=TRUE",
         (current_app.config["DEMO_USER_EMAIL"],), one=True,

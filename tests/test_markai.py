@@ -21,6 +21,26 @@ def test_public_landing_and_about_entry_are_available_without_database(monkeypat
     assert about.headers["Location"] == "/"
 
 
+def test_public_landing_routes_to_registration_when_demo_is_disabled(monkeypatch):
+    monkeypatch.setattr("app.query", lambda *args, **kwargs: None)
+    app = create_app({
+        "TESTING": True,
+        "SECRET_KEY": "test-key",
+        "DEMO_MODE": False,
+    })
+    client = app.test_client()
+
+    landing = client.get("/")
+    demo = client.get("/demo")
+
+    assert landing.status_code == 200
+    assert b'href="/auth/register"' in landing.data
+    assert b"Create account" in landing.data
+    assert b"Explore the demo" not in landing.data
+    assert demo.status_code == 302
+    assert demo.headers["Location"] == "/auth/register"
+
+
 def test_request_clock_uses_india_local_time(monkeypatch):
     monkeypatch.setattr("app.query", lambda *args, **kwargs: None)
     app = create_app({"TESTING": True, "SECRET_KEY": "test-key"})

@@ -159,6 +159,20 @@ Marc AI keeps the main experience to three screens: the public landing page, a t
 
 MySQL is the application database. The workspace stays focused on marketing planning and content.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. In the Render Dashboard, choose **New → Blueprint**, connect `Anshita6021/Marc-AI` on the `main` branch, and apply the Blueprint. It configures a Singapore web service using Gunicorn, secure session cookies, a generated secret key, and demo mode disabled. New pushes to `main` deploy automatically.
+
+This Blueprint intentionally does not create a database. Marc AI requires MySQL; Render's managed relational database documentation covers PostgreSQL, which this project does not use. Provision a separate reachable MySQL database, then set the Blueprint's `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` values in Render. Do not put database credentials in GitHub or this file.
+
+Before using the app:
+
+1. Apply `schema.sql` to the MySQL database.
+2. In the Render service Shell, run `python seed.py` once to create the administrator and generic demo data. The Blueprint generates non-default seed passwords; retrieve them from the service's environment settings and change them after first use.
+3. Add any AI provider keys in Render's environment settings. Blank provider keys use the clearly labeled demo responses.
+
+The landing page is public without a database connection. Sign-up, login, and workspace features require the MySQL database to be configured and seeded. `DEMO_MODE=false` prevents all visitors from sharing one writable demo account.
+
 ## Tests
 
 ```bash

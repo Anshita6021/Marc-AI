@@ -1,12 +1,13 @@
 {% extends "markai/base.html" %}
 {% block title %}Marc AI — thoughtful marketing, all in one place{% endblock %}
 {% block content %}
+{% set guest_start = url_for('main.demo') if config.DEMO_MODE else url_for('auth.register') %}
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow"><span class="live-dot"></span> A creative workspace for businesses everywhere</div>
     <h1>Make good ideas<br><span>look like you.</span></h1>
     <p>For products, services, cafés, colleges, and local businesses in every city, state, and district. Shape your story into campaigns and ready-to-share visuals.</p>
-    <div class="hero-actions"><a class="button button-primary button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else url_for('main.demo') }}">{{ 'Open admin' if g.user and g.user.role == 'admin' else 'Open workspace' if g.user else 'Start creating' }} <span>↗</span></a><span class="hero-helper">{{ 'Your workspace is ready when you are' if g.user else 'Explore the demo—no sign-in needed' }}</span></div>
+    <div class="hero-actions"><a class="button button-primary button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else guest_start }}">{{ 'Open admin' if g.user and g.user.role == 'admin' else 'Open workspace' if g.user else 'Start creating' }} <span>↗</span></a><span class="hero-helper">{{ 'Your workspace is ready when you are' if g.user else 'Explore the demo—no sign-in needed' if config.DEMO_MODE else 'Create an account to get started' }}</span></div>
     <div class="trust-note"><span class="avatar-stack"><i>₹</i><i>✳</i><i>+</i></span> From neighbourhood ventures to growing institutions</div>
   </div>
   <div class="hero-art" aria-label="A visual collage of the different businesses Marc AI can help market">
@@ -70,6 +71,6 @@
     <article class="feature-card"><div class="feature-icon green">⌁</div><span class="card-index">03 — MAKE &amp; SHARE</span><h3>Turn a brief into a visual set</h3><p>Explore social posts and carousels, add a product photo, then download JPG slides or a shareable PDF.</p><a href="{{ url_for('studio.index',tab='content') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo') }}">Explore the creative studio <span>↗</span></a></article>
   </div>
 </section>
-<section class="closing-cta" id="how"><div><span class="eyebrow">A THOUGHTFUL START FOR ANY BUSINESS</span><h2>Your next idea,<br>in your own style.</h2><p>Try the sample workspace. Explore freely; no API key needed.</p></div><a class="button button-light button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else url_for('main.demo') }}">{{ 'Open workspace' if g.user and g.user.role == 'company_user' else 'Open admin' if g.user else 'Start creating' }} <span>↗</span></a></section>
+<section class="closing-cta" id="how"><div><span class="eyebrow">A THOUGHTFUL START FOR ANY BUSINESS</span><h2>Your next idea,<br>in your own style.</h2><p>{{ 'Try the sample workspace. Explore freely; no API key needed.' if config.DEMO_MODE else 'Create an account to save campaigns and build your brand workspace.' }}</p></div><a class="button button-light button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else guest_start }}">{{ 'Open workspace' if g.user and g.user.role == 'company_user' else 'Open admin' if g.user else 'Start creating' }} <span>↗</span></a></section>
 <footer class="public-footer"><a class="brand" href="{{ url_for('main.landing') }}"><span class="brand-icon">m</span><span>Marc AI</span></a><span>Marketing AI for small teams.</span><span>© Marc AI</span></footer>
 {% endblock %}
