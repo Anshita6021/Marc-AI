@@ -1,0 +1,32 @@
+{% extends "markai/base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Log in' }} — Marc AI{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-side"><div class="auth-orb"></div><span class="eyebrow">A CLEARER WAY TO WORK</span><h1>{{ 'Your next chapter starts here.' if mode == 'register' else 'Welcome back to your workspace.' }}</h1><p>Campaigns, useful AI, and a little more room to think.</p><div class="auth-promise">✳ <span>One workspace.<br><b>Your brand, always in the room.</b></span></div></div>
+  <div class="auth-card"><span class="eyebrow">{{ 'GET STARTED' if mode == 'register' else 'GOOD TO SEE YOU' }}</span><h2>{{ 'Create your workspace' if mode == 'register' else 'Welcome back' }}</h2><p>{{ 'A few details, then you’re in.' if mode == 'register' else 'Sign in to pick up where you left off.' }}</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if mode == 'register' %}
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Company name<input name="company_name" required></label>
+      <div class="form-row"><label>Industry<input name="industry" placeholder="e.g. Food, retail, home &amp; lifestyle" required></label><label>Work email<input type="email" name="email" autocomplete="email" required></label></div>
+      <label>Where do you serve customers? <small>Optional · any city, district, state, all India, or worldwide</small><input name="market_area" maxlength="160" placeholder="e.g. Pan-India, Jaipur district, or Delhi NCR"></label>
+      <label>Password <small>At least 10 characters</small><input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+      <label>Brand voice <small>Optional — reused in AI prompts</small><textarea name="brand_voice" rows="2" placeholder="Warm, clear, and friendly. English with a touch of Hinglish."></textarea></label>
+      <label>Target audience note <small>Optional</small><input name="target_audience" placeholder="e.g. Young urban Indian families"></label>
+      <details class="onboarding-brand-details">
+        <summary>Add business and visual notes (optional)</summary>
+        <label>What should Marc AI remember about your business?<small>Share useful, factual details about what you offer.</small><textarea name="business_notes" rows="3" maxlength="4000" placeholder="What you make, who you help, what makes your offer distinctive…"></textarea></label>
+        <label>Brand colors<small>Optional hex codes, such as #74866C, #E8DAC2, #A87863.</small><input name="brand_palette" maxlength="255" placeholder="#74866C, #E8DAC2, #A87863"></label>
+        <label>Visual direction<small>Style, image mood, or backgrounds to use or avoid.</small><textarea name="visual_notes" rows="3" maxlength="2000" placeholder="Warm earth tones, natural light, uncluttered product backgrounds…"></textarea></label>
+      </details>
+      {% else %}
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      {% endif %}
+      <button class="button button-primary button-full" type="submit">{{ 'Create my workspace' if mode == 'register' else 'Log in' }} <span>↗</span></button>
+    </form>
+    <div class="auth-switch">{{ 'Already have a workspace?' if mode == 'register' else 'New to Marc AI?' }} <a href="{{ url_for('auth.login' if mode == 'register' else 'auth.register') }}">{{ 'Log in' if mode == 'register' else 'Create an account' }}</a></div>
+  </div>
+</section>
+{% endblock %}

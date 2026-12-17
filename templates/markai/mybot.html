@@ -1,0 +1,23 @@
+<aside class="mybot-widget" data-mybot-widget>
+  <section class="mybot-panel" id="mybot-panel" aria-label="Mybot marketing chat" hidden>
+    <header class="mybot-header">
+      <span class="mybot-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5a4 4 0 0 1 4 4v2h5a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V19a8 8 0 0 1 8-8h5V9a4 4 0 0 1 4-4Z" fill="currentColor"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><path d="M18 32c3 3 9 3 12 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.5"/><path d="M11 17 6 13m31 4 5-4" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg></span>
+      <div><strong>Mybot</strong><small>Your Marc AI sidekick · ask anything</small></div>
+      <button type="button" class="mybot-close" aria-label="Close Mybot" data-mybot-close>×</button>
+    </header>
+    <div class="mybot-messages" data-mybot-messages aria-live="polite">
+      {% for message in mybot_messages %}<article class="mybot-message {{ message.role }}"><span>{{ 'You' if message.role=='user' else 'Mybot' }}</span><p>{{ message.message }}</p></article>{% else %}<article class="mybot-welcome"><strong>Hi, welcome to Marc AI!</strong><p>Bring any product, service, or industry. I can help brainstorm market ideas, captions, schedules, and hashtags.</p></article>{% endfor %}
+    </div>
+    <div class="mybot-starters"><button type="button" data-mybot-prompt="Give me three market ideas for a product or service in my target market.">Market ideas</button><button type="button" data-mybot-prompt="Suggest a short reel script with a music mood, keywords, and hashtags.">Reel starter</button></div>
+    <form method="post" action="{{ url_for('ai.send_message') }}" class="mybot-compose" data-mybot-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="return_to" value="{{ request.path }}{% if request.query_string %}?{{ request.query_string.decode() }}{% endif %}#mybot-panel">
+      <label class="sr-only" for="mybot-question">Ask Mybot</label>
+      <textarea id="mybot-question" name="message" rows="2" maxlength="4000" required placeholder="Ask for ideas for any product or service…"></textarea>
+      <div class="mybot-compose-footer"><label for="mybot-provider">Model</label><select name="provider" id="mybot-provider">{% for provider,ready in mybot_providers.items() %}<option value="{{ provider }}">{{ mybot_provider_labels[provider] }}{% if not ready %} · demo{% endif %}</option>{% endfor %}</select><button class="mybot-send" aria-label="Send to Mybot">↗</button></div>
+    </form>
+  </section>
+  <button type="button" class="mybot-launcher" aria-expanded="false" aria-controls="mybot-panel" data-mybot-toggle>
+    <span class="mybot-launcher-face" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5a4 4 0 0 1 4 4v2h5a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V19a8 8 0 0 1 8-8h5V9a4 4 0 0 1 4-4Z" fill="currentColor"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><path d="M18 32c3 3 9 3 12 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.5"/></svg></span><span>Ask Mybot</span><span class="mybot-ping" aria-hidden="true"></span>
+  </button>
+</aside>

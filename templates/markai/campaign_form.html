@@ -1,0 +1,12 @@
+{% extends "markai/base.html" %}
+{% block title %}{{ 'Edit' if campaign else 'New' }} campaign — Marc AI{% endblock %}
+{% block content %}
+<div class="page-head narrow-head"><div><a class="back-link" href="{{ url_for('campaigns.index') }}">← Campaigns</a><span class="eyebrow">KEEP THE NEXT STEP CLEAR</span><h1>{{ 'Edit campaign' if campaign else 'A new campaign' }}</h1><p>Set a direction now. You can refine it as you go.</p></div></div>
+<form method="post" class="panel form-panel"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-grid"><label class="span-two">Campaign title<input name="title" value="{{ campaign.title if campaign else '' }}" required placeholder="e.g. A brighter start to spring"></label><label class="span-two">Goal / objective<textarea name="goal" rows="3" required placeholder="What would you like this campaign to help with?">{{ campaign.goal if campaign else '' }}</textarea></label>
+  <label>Channel<select name="channel" required>{% for channel in channels %}<option {% if campaign and campaign.channel==channel %}selected{% endif %}>{{ channel }}</option>{% endfor %}</select></label><label>Status<select name="status">{% for status in statuses %}<option {% if campaign and campaign.status==status %}selected{% elif not campaign and status=='Draft' %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+  <label>Start date<input type="date" name="start_date" value="{{ campaign.start_date if campaign and campaign.start_date else '' }}"></label><label>End date<input type="date" name="end_date" value="{{ campaign.end_date if campaign and campaign.end_date else '' }}"></label>
+  <label class="span-two">Target budget note <small>Optional planning note only — no payments or processing</small><input name="budget_note" value="{{ campaign.budget_note if campaign else '' }}" placeholder="e.g. Around $500 for the first test"></label></div>
+  <div class="form-actions"><a class="button button-outline" href="{{ url_for('campaigns.index') }}">Cancel</a><button class="button button-primary">{{ 'Save changes' if campaign else 'Create campaign' }} ↗</button></div>
+</form>
+{% endblock %}

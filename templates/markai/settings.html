@@ -1,0 +1,6 @@
+{% extends "markai/base.html" %}
+{% block title %}Brand settings — Marc AI{% endblock %}
+{% block content %}
+<div class="page-head narrow-head"><div><span class="eyebrow">YOUR BRAND, IN CONTEXT</span><h1>Brand settings</h1><p>A few details help every AI draft sound a little more like you.</p></div></div>
+<form method="post" class="panel form-panel settings-panel"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="panel-heading"><div><span class="eyebrow">COMPANY PROFILE</span><h2>Set the scene</h2></div><span class="feature-icon purple">✎</span></div><label>Company name<input name="name" value="{{ company.name }}" required></label><label>Industry<input name="industry" value="{{ company.industry }}" required></label><label>Brand voice<textarea name="brand_voice" rows="4" placeholder="How should your writing sound?">{{ company.brand_voice or '' }}</textarea><small>For example: optimistic, plain-spoken, a little playful.</small></label><label>Target audience<textarea name="target_audience" rows="4" placeholder="Who do you want to reach?">{{ company.target_audience or '' }}</textarea><small>Share useful context, not personal or sensitive information.</small></label><button class="button button-primary">Save brand profile ↗</button></form>
+{% endblock %}

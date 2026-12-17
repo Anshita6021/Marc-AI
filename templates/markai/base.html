@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Marc AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/markai.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/markai-polish.css', v='2') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/markai-flow.css', v='3') }}">
+</head>
+<body class="{% if request.endpoint == 'main.landing' %}public-shell landing-page{% elif g.user %}app-shell{% else %}public-shell{% endif %}">
+{% if g.user and request.endpoint != 'main.landing' %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('main.landing') }}"><span class="brand-icon">m</span><span>Marc AI</span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    {% if g.user.role == 'admin' %}
+      <a class="side-link" href="{{ url_for('admin.index') }}">⌂ <span>Admin overview</span></a>
+    {% else %}
+      <a class="side-link" href="{{ url_for('workspace.index') }}">⌂ <span>Workspace</span></a>
+      <a class="side-link side-link-accent" href="{{ url_for('studio.index') }}">✳ <span>Campaign studio</span></a>
+    {% endif %}
+    <div class="about-shortcut"><a class="side-link" href="#about-marc-ai" data-open-about>ⓘ <span>About Marc AI</span></a></div>
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">{{ g.user.name[:1]|upper }}</div>
+      <div class="profile-meta"><strong>{{ g.user.name }}</strong><span>{{ 'Administrator' if g.user.role == 'admin' else g.user.company_name or 'Company workspace' }}</span></div>
+      <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout-button" aria-label="Sign out">↗</button></form>
+    </div>
+  </aside>
+{% else %}
+  <header class="public-nav">
+    <a class="brand" href="{{ url_for('main.landing') }}"><span class="brand-icon">m</span><span>Marc AI</span></a>
+    {% if g.user %}
+      <nav><a href="#products">What you can make</a><a href="#features">How it works</a>{% if g.user.role == 'company_user' %}<a href="{{ url_for('studio.index') }}">Campaign studio</a>{% endif %}<a class="button button-primary" href="{{ url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index') }}">{{ 'Open admin' if g.user.role == 'admin' else 'Open workspace' }} <span>↗</span></a></nav>
+    {% else %}
+      <nav><a href="#products">What you can make</a><a href="#features">How it works</a><a class="public-signin" href="#sign-in" data-open-login>Sign in</a><a class="button button-primary" href="{{ url_for('main.demo') }}">Explore demo <span>↗</span></a></nav>
+    {% endif %}
+  </header>
+{% endif %}
+<main class="{% if g.user and request.endpoint != 'main.landing' %}main-content{% else %}public-content{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% if g.user and g.user.role == 'company_user' %}{% include 'markai/mybot.html' %}{% endif %}
+<script src="{{ url_for('static', filename='js/markai.js') }}"></script>
+<script src="{{ url_for('static', filename='js/markai-flow.js') }}"></script>
+<script src="{{ url_for('static', filename='js/creative-export.js') }}"></script>
+{% block scripts %}{% endblock %}
+<dialog class="site-dialog" id="about-marc-ai">
+  <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+  <span class="eyebrow">MARC AI · MARKETING AI</span><h2>One calm place for small-team marketing.</h2>
+  <p>Marc AI helps small Indian businesses and lean marketing teams keep campaign plans, useful AI drafts, and simple results together—without adding another complicated tool.</p>
+  <div class="dialog-note">Keep your own voice. Review every AI draft. Treat results as learning, not guarantees.</div>
+</dialog>
+{% if not g.user %}
+<dialog class="site-dialog login-dialog" id="sign-in">
+  <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+  <span class="eyebrow">WELCOME BACK</span><h2>Sign in to your workspace</h2>
+  <form method="post" action="{{ url_for('auth.login') }}" class="dialog-login-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button button-primary button-full">Sign in</button>
+  </form>
+  <p class="dialog-foot">Just here to explore? <a href="{{ url_for('main.demo') }}">Open the demo without an account</a>.</p>
+</dialog>
+{% endif %}
+</body>
+</html>

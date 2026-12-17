@@ -1,0 +1,21 @@
+{% extends "markai/base.html" %}
+{% block title %}Workspace — Marc AI{% endblock %}
+{% block content %}
+<header class="workspace-heading"><div><span class="eyebrow">{{ g.user.company_name|upper }} · {{ now.strftime('%A, %d %B')|upper }}</span><h1>{% if tab == 'overview' %}Good {{ 'morning' if now.hour < 12 else 'afternoon' if now.hour < 17 else 'evening' }}, future CEO!{% elif tab == 'campaigns' %}Your campaigns{% elif tab == 'insights' %}A clearer picture{% elif tab == 'library' %}Your content, together{% else %}Your brand profile{% endif %}</h1><p>{% if tab == 'overview' %}Welcome to Marc AI. What would you like to create today?{% elif tab == 'campaigns' %}Keep the what, why, and when in one place.{% elif tab == 'insights' %}Simple signals to help you choose what to try next.{% elif tab == 'library' %}Find a past draft, make it yours, and reuse what works.{% else %}A few details help every draft sound a little more like you.{% endif %}</p></div><div class="head-actions"><a class="button button-outline" href="{{ url_for('studio.index', tab='campaign') }}">＋ Plan a campaign</a><a class="button button-primary" href="{{ url_for('studio.index', tab='content') }}">✳ Create content</a></div></header>
+<nav class="workspace-tabs" aria-label="Workspace sections">
+  <a class="{{ 'active' if tab=='overview' }}" href="{{ url_for('workspace.index',tab='overview') }}">Overview</a>
+  <a class="{{ 'active' if tab=='campaigns' }}" href="{{ url_for('workspace.index',tab='campaigns') }}">Campaigns</a>
+  <a class="{{ 'active' if tab=='insights' }}" href="{{ url_for('workspace.index',tab='insights') }}">Insights</a>
+  <a class="{{ 'active' if tab=='library' }}" href="{{ url_for('workspace.index',tab='library') }}">Content</a>
+  <a class="{{ 'active' if tab=='brand' }}" href="{{ url_for('workspace.index',tab='brand') }}">Brand</a>
+</nav>
+{% if tab == 'overview' %}{% include 'markai/workspace_overview.html' %}
+{% elif tab == 'campaigns' %}{% include 'markai/workspace_campaigns.html' %}
+{% elif tab == 'insights' %}{% include 'markai/workspace_insights.html' %}
+{% elif tab == 'library' %}{% include 'markai/workspace_library.html' %}
+{% else %}{% include 'markai/workspace_brand.html' %}{% endif %}
+{% endblock %}
+{% block scripts %}{% if tab == 'insights' %}<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script><script>
+const chartData = {{ {'status': status_rows, 'channels': channel_rows, 'content': content_rows}|tojson }};
+window.markaiCharts?.(chartData);
+</script>{% endif %}{% endblock %}

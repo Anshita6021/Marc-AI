@@ -1,0 +1,59 @@
+{% extends "markai/base.html" %}
+{% block title %}Campaign studio — Marc AI{% endblock %}
+{% block content %}
+<header class="studio-heading"><div><a class="back-link" href="{{ url_for('workspace.index') }}">← Workspace</a><span class="eyebrow">YOUR IDEA, MADE PRACTICAL</span><h1>{{ 'Campaign studio' if tab=='campaign' else 'AI writing studio' }}</h1><p>{{ 'Choose what you make and shape a campaign around it.' if tab=='campaign' else 'Create posts, stories, flyers, scripts, and more. Your brand context comes along.' }}</p></div><div class="studio-step"><span>01</span><i></i><span>02</span><i></i><span>03</span></div></header>
+<nav class="studio-tabs" aria-label="Studio tools"><a class="{{ 'active' if tab=='campaign' }}" href="{{ url_for('studio.index',tab='campaign') }}">Plan a campaign</a><a class="{{ 'active' if tab=='content' }}" href="{{ url_for('studio.index',tab='content') }}">Make content</a><a href="{{ url_for('workspace.index',tab='library') }}">Saved drafts ↗</a></nav>
+{% if tab == 'campaign' %}
+<div class="studio-layout">
+  <form method="post" action="{{ url_for('studio.index',tab='campaign',category=category) }}" class="studio-form panel" id="campaign-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="task" value="campaign"><input type="hidden" name="campaign_id" value="{{ campaign.id if campaign else request.form.get('campaign_id','') }}"><input type="hidden" name="product_category" id="product-category" value="{{ category }}">
+    <div class="panel-heading"><div><span class="eyebrow">START WITH WHAT YOU MAKE</span><h2>Choose a starting point</h2><p class="business-hint">These examples are optional—describe any product or service below.</p></div><span class="feature-icon purple">✳</span></div>
+    <div class="studio-product-grid" role="group" aria-label="Business type">
+      {% for key, product in products.items() %}<button type="button" aria-pressed="{{ 'true' if category==key else 'false' }}" class="studio-product {{ 'selected' if category==key }}" data-product-choice="{{ key }}" data-default-channel="{{ product.channel }}"><span class="studio-product-symbol symbol-{{ key }}">
+        {% if key=='hotel' %}⌂{% elif key=='drinks' %}◒{% elif key=='apparel' %}◇{% else %}▧{% endif %}
+      </span><span>{{ product.name }}</span></button>{% endfor %}
+    </div>
+    <div class="form-grid studio-fields">
+      <label class="span-two">Campaign name<input name="title" value="{{ request.form.get('title', campaign.title if campaign else '') }}" placeholder="e.g. Rangrez — a little colour for everyday" required maxlength="180"></label>
+      <label class="span-two">What would you like to achieve?<textarea name="goal" rows="3" placeholder="Explore ideas for farm produce, a clinic service, a cafe, a towel, jewellery—or any other product. Share your audience or market if you know it." required maxlength="5000">{{ request.form.get('goal', campaign.goal if campaign else '') }}</textarea></label>
+      <label>Primary channel<select name="channel" id="campaign-channel">{% for channel in channels %}<option {% if request.method=='POST' and request.form.get('channel')==channel %}selected{% elif request.method!='POST' and campaign and campaign.channel==channel %}selected{% elif request.method!='POST' and not campaign and category and products[category].channel==channel %}selected{% elif request.method!='POST' and not campaign and not category and channel=='Instagram' %}selected{% endif %}>{{ channel }}</option>{% endfor %}</select></label>
+      <label>Status<select name="status">{% for status in statuses %}<option {% if request.method=='POST' and request.form.get('status')==status %}selected{% elif request.method!='POST' and campaign and campaign.status==status %}selected{% elif request.method!='POST' and not campaign and status=='Draft' %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+      <label>Start date<input type="date" name="start_date" value="{{ request.form.get('start_date', campaign.start_date if campaign and campaign.start_date else '') }}"></label>
+      <label>End date<input type="date" name="end_date" value="{{ request.form.get('end_date', campaign.end_date if campaign and campaign.end_date else '') }}"></label>
+      <label class="span-two">Budget note <small>Optional planning note · use INR if helpful, no payment processing</small><input name="budget_note" value="{{ request.form.get('budget_note', campaign.budget_note if campaign else '') }}" placeholder="e.g. ₹25,000 for the first test"></label>
+    </div>
+    <div class="studio-form-footer"><span>✨ You can edit dates and details anytime.</span><button class="button button-primary button-large">{{ 'Save campaign' if campaign else 'Create campaign plan' }} <span>↗</span></button></div>
+  </form>
+  <aside class="studio-inspiration">
+    <div class="inspiration-photo"><img src="{{ url_for('static', filename='images/taj-mahal.jpg') }}" alt="Taj Mahal, Agra, for an India-rooted campaign inspiration card"><span>AGRA · CAMPAIGN INSPIRATION</span></div>
+    <div class="inspiration-copy"><span class="eyebrow">A SIMPLE CAMPAIGN SHAPE</span><h2>One clear idea.<br>A few good moments.</h2><div class="mini-steps"><div><b>01</b><span>Show what makes it yours</span></div><div><b>02</b><span>Make it useful to someone</span></div><div><b>03</b><span>Invite one easy next step</span></div></div></div>
+    {% if campaign %}<form method="post" action="{{ url_for('campaigns.archive',campaign_id=campaign.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button">Archive this campaign</button></form>{% endif %}
+  </aside>
+</div>
+{% else %}
+<div class="writing-layout">
+  <form method="post" action="{{ url_for('studio.index',tab='content') }}" class="panel form-panel writing-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="task" value="generate">
+    <div class="panel-heading"><div><span class="eyebrow">A FIRST DRAFT, YOUR WAY</span><h2>What are we making?</h2></div><span class="feature-icon peach">✳</span></div>
+    <label>Campaign<select name="selected_campaign_id"><option value="">Standalone draft</option>{% for item in campaigns %}<option value="{{ item.id }}" {% if request.form.get('selected_campaign_id')==item.id|string %}selected{% endif %}>{{ item.title }}</option>{% endfor %}</select></label>
+    <div class="form-row"><label>Content type<select name="content_type">{% for kind in content_types %}<option {% if request.form.get('content_type')==kind %}selected{% endif %}>{{ kind }}</option>{% endfor %}</select></label><label>Tone<select name="tone">{% for tone in tones %}<option {% if request.form.get('tone')==tone %}selected{% endif %}>{{ tone }}</option>{% endfor %}</select></label></div>
+    <div class="provider-options"><span>Choose your model</span>{% for provider,ready in providers.items() %}<label class="provider-option"><input type="radio" name="provider" value="{{ provider }}" {% if request.form.get('provider','gpt')==provider %}checked{% endif %}><span>{{ provider_labels[provider] }}</span><small>{{ 'Connected' if ready else 'Demo mode' }}</small></label>{% endfor %}</div>
+    <label>Your brief <small>Any product, service, industry, or market is welcome</small><textarea name="brief" rows="5" maxlength="4000" placeholder="Explore market ideas for a new towel, farm produce, a clinic service, a cafe, or something else. Add your audience and location if known…">{{ request.form.get('brief','') }}</textarea></label>
+    <p class="form-hint">Brand voice and audience from <a href="{{ url_for('workspace.index',tab='brand') }}">Brand settings</a> are included. Live providers receive your brief and brand context.</p>
+    <button class="button button-primary button-full button-large">✳ Create a draft</button>
+  </form>
+  <section class="panel studio-result" data-creative-export data-content-type="{{ result.content_type if result else '' }}" data-brand="{{ g.user.company_name }}" data-palette="{{ brand_palette }}">
+    {% if result %}
+    <div class="result-top"><div><span class="eyebrow">READY FOR YOUR REVIEW</span><h2>Your new draft</h2></div><span class="model-badge">{{ result.model }}</span></div>
+    <textarea class="generated-text" id="generated-output" readonly>{{ result.text }}</textarea>
+    <label class="creative-upload">Add a product photo (optional)<input type="file" accept="image/jpeg,image/png,image/webp" data-creative-image><small>Used only in your browser to build the JPG/PDF creative.</small></label>
+    <div class="creative-export-settings"><label class="creative-ratio">Canvas ratio<select data-aspect-ratio><option value="1:1">Square · 1:1</option><option value="4:5" selected>Portrait · 4:5</option><option value="9:16">Story · 9:16</option><option value="16:9">Landscape · 16:9</option><option value="custom">Custom size</option></select></label><div class="creative-size-fields" data-custom-size hidden><label>Width (px)<input type="number" min="320" max="2400" value="1080" data-custom-width></label><label>Height (px)<input type="number" min="320" max="2400" value="1350" data-custom-height></label></div></div>
+    <div class="creative-preview-wrap"><canvas class="creative-canvas" width="1080" height="1350" aria-label="Preview of downloadable social creative"></canvas><div class="creative-slide-controls"><button type="button" class="button button-outline" data-slide-previous aria-label="Previous slide">←</button><span data-slide-count></span><button type="button" class="button button-outline" data-slide-next aria-label="Next slide">→</button></div></div>
+    <div class="result-actions"><button type="button" class="button button-outline" data-copy-target="generated-output">Copy draft</button>{% if result.content_type in ['Social Post','Static Post','Carousel Post','Story','Collage','Flyer','Image Post','Ad Copy'] %}<button type="button" class="button button-outline" data-download-jpg>Download JPG</button><button type="button" class="button button-outline" data-print-pdf>Save as PDF</button>{% endif %}<a class="button button-primary" href="{{ url_for('workspace.index',tab='library') }}">View saved drafts ↗</a></div>
+    {% if result.content_type in ['Social Post','Static Post','Carousel Post','Story','Collage','Flyer','Image Post','Ad Copy'] %}<p class="media-note">Choose a preset or custom canvas ratio. JPG and PDF exports are ready here; editable Office files, Canva, and rendered MP4/MP3 need their integrations.</p>{% else %}<p class="media-note">This format creates editable text in your library. DOCX/PPTX files and rendered MP4/MP3 need their integrations.</p>{% endif %}
+    {% else %}
+    <div class="studio-result-empty"><span class="feature-icon peach">✳</span><span class="eyebrow">MADE FOR YOUR BRAND</span><h2>Your draft appears here.</h2><p>Choose a format, add a few details, and let Marc AI shape a useful starting point.</p><div class="result-product-row"><span>⌂ <small>stay</small></span><span>◒ <small>sips</small></span><span>◇ <small>style</small></span><span>▧ <small>gifting</small></span></div></div>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

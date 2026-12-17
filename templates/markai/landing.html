@@ -1,0 +1,75 @@
+{% extends "markai/base.html" %}
+{% block title %}Marc AI — thoughtful marketing, all in one place{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> A creative workspace for businesses everywhere</div>
+    <h1>Make good ideas<br><span>look like you.</span></h1>
+    <p>For products, services, cafés, colleges, and local businesses in every city, state, and district. Shape your story into campaigns and ready-to-share visuals.</p>
+    <div class="hero-actions"><a class="button button-primary button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else url_for('main.demo') }}">{{ 'Open admin' if g.user and g.user.role == 'admin' else 'Open workspace' if g.user else 'Start creating' }} <span>↗</span></a><span class="hero-helper">{{ 'Your workspace is ready when you are' if g.user else 'Explore the demo—no sign-in needed' }}</span></div>
+    <div class="trust-note"><span class="avatar-stack"><i>₹</i><i>✳</i><i>+</i></span> From neighbourhood ventures to growing institutions</div>
+  </div>
+  <div class="hero-art" aria-label="A visual collage of the different businesses Marc AI can help market">
+    <div class="art-glow"></div>
+    <div class="hero-moodboard">
+      <div class="moodboard-topline">
+        <span class="moodboard-mark">m</span>
+        <span><small>YOUR BUSINESS, YOUR STYLE</small><strong>Ideas for what you make</strong></span>
+        <span class="moodboard-spark">✳</span>
+      </div>
+      <svg class="hero-icon-sprite" aria-hidden="true">
+        <symbol id="icon-cafe" viewBox="0 0 48 48"><path d="M10 19h24v17a6 6 0 0 1-6 6h-12a6 6 0 0 1-6-6zM34 22h3a5 5 0 0 1 0 10h-3M15 10c-3 3 3 4 0 7m9-9c-3 3 3 4 0 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-restaurant" viewBox="0 0 48 48"><circle cx="25" cy="27" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="25" cy="27" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11v12m-4-12v7a4 4 0 0 0 8 0v-7m-4 12v18m32-30c-5 4-7 9-7 15h7m-4-15v30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-towel" viewBox="0 0 48 48"><path d="M10 11h28v8H10zm-3 11h34v8H7zm5 11h24v6H12z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/><path d="M15 14h18M12 25h24M16 35h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+        <symbol id="icon-bottle" viewBox="0 0 48 48"><path d="M19 7h10v7l4 4v22a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V18l4-4zM19 12h10M16 26h16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-care" viewBox="0 0 48 48"><path d="M8 10v12m-4-12v7a4 4 0 0 0 8 0v-7m-4 12v16m13-24h17v18a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4zM23 15h15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-gift" viewBox="0 0 48 48"><path d="M7 20h34v22H7zM5 15h38v7H5zm19 0c-8 0-13-9-7-10 4 0 7 6 7 10zm0 0c8 0 13-9 7-10-4 0-7 6-7 10zm-2 7v20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-farm" viewBox="0 0 48 48"><path d="M24 42V20m0 12c-10 0-15-6-15-15 10 0 15 5 15 15zm0-8c0-10 5-15 15-15 0 10-5 15-15 15zM8 42h32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-gem" viewBox="0 0 48 48"><path d="m7 17 7-9h20l7 9-17 23zM7 17h34M14 8l5 9 5-9 5 9 5-9M19 17l5 23 5-23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+        <symbol id="icon-shirt" viewBox="0 0 48 48"><path d="m16 8 8 4 8-4 11 8-6 8-6-4v20H17V20l-6 4-6-8z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-device" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 10h10m-9 27h8" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></symbol>
+        <symbol id="icon-travel" viewBox="0 0 48 48"><path d="M6 39 18 19l7 10 6-8 11 18zM18 19V9h12v10m-9-5h6M4 42h40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-health" viewBox="0 0 48 48"><path d="M19 7h10v12h12v10H29v12H19V29H7V19h12z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/></symbol>
+        <symbol id="icon-education" viewBox="0 0 48 48"><path d="m5 17 19-9 19 9-19 9zM12 21v12c7 7 17 7 24 0V21M43 18v13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="43" cy="35" r="3" fill="currentColor"/></symbol>
+      </svg>
+      <div class="moodboard-grid">
+        <div class="moodboard-tile tile-cafe"><svg><use href="#icon-cafe"></use></svg><span>Cafés</span></div>
+        <div class="moodboard-tile tile-restaurant"><svg><use href="#icon-restaurant"></use></svg><span>Restaurants</span></div>
+        <div class="moodboard-tile tile-towel"><svg><use href="#icon-towel"></use></svg><span>Home &amp; towels</span></div>
+        <div class="moodboard-tile tile-bottle"><svg><use href="#icon-bottle"></use></svg><span>Bottles &amp; drinks</span></div>
+        <div class="moodboard-tile tile-care"><svg><use href="#icon-care"></use></svg><span>Soap &amp; care</span></div>
+        <div class="moodboard-tile tile-gift"><svg><use href="#icon-gift"></use></svg><span>Gifts &amp; hampers</span></div>
+        <div class="moodboard-tile tile-farm"><svg><use href="#icon-farm"></use></svg><span>Agriculture</span></div>
+        <div class="moodboard-tile tile-gem"><svg><use href="#icon-gem"></use></svg><span>Jewellery</span></div>
+        <div class="moodboard-tile tile-shirt"><svg><use href="#icon-shirt"></use></svg><span>Clothing</span></div>
+        <div class="moodboard-tile tile-device"><svg><use href="#icon-device"></use></svg><span>Devices &amp; gear</span></div>
+        <div class="moodboard-tile tile-travel"><svg><use href="#icon-travel"></use></svg><span>Travel &amp; stays</span></div>
+        <div class="moodboard-tile tile-health"><svg><use href="#icon-health"></use></svg><span>Health services</span></div>
+        <div class="moodboard-tile tile-education"><svg><use href="#icon-education"></use></svg><span>Schools &amp; colleges</span></div>
+      </div>
+      <div class="moodboard-footer"><span>AND WHATEVER YOU’RE BUILDING NEXT</span><span class="palette-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+</section>
+<section class="market-strip" aria-label="Example markets across India"><span>MADE FOR LOCAL TEAMS, EVERYWHERE</span><div>{% for market in ['Delhi NCR', 'Uttarakhand', 'Mumbai', 'Bengaluru', 'Pune', 'Uttar Pradesh', 'Jaipur', 'Agra'] %}<span>{{ market }}</span>{% endfor %}<b>and the neighbourhood in between</b></div></section>
+<section class="product-section" id="products">
+  <div class="product-heading"><div><span class="eyebrow">FROM THE FIRST BRIEF TO THE FINISHED CAMPAIGN</span><h2>What are you bringing to the world?</h2></div><p>These are only starting points. Bring any product, service, or idea; your plan and content stay together.</p></div>
+  <div class="product-grid">
+    <a class="product-card product-hotel" href="{{ url_for('studio.index',tab='campaign',category='hotel') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo',category='hotel') }}"><span class="product-illustration"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M22 84V40l38-25 38 25v44" fill="#eadfcf"/><path d="M15 42 60 12l45 30" fill="none" stroke="#847591" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 84V58a14 14 0 0 1 28 0v26" fill="#b9a9bc"/><path d="M31 49h8m43 0h8M31 62h8m43 0h8" stroke="#a27e6d" stroke-width="5" stroke-linecap="round"/><path d="M13 85h94" stroke="#847591" stroke-width="5" stroke-linecap="round"/></svg></span><span class="product-label"><b>Stay &amp; travel</b><small>Hotels, homestays, experiences</small></span><span class="product-arrow">↗</span></a>
+    <a class="product-card product-drinks" href="{{ url_for('studio.index',tab='campaign',category='drinks') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo',category='drinks') }}"><span class="product-illustration"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M35 21h28l-3 13v47a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8V34z" fill="#d9e7dc"/><path d="M36 19h26v8H36z" rx="3" fill="#8ca38d"/><path d="M38 61h22" stroke="#a77f68" stroke-width="3"/><path d="M73 40h29l-4 38a8 8 0 0 1-8 7H84a8 8 0 0 1-8-7z" fill="#efd5bd"/><path d="M71 38h33v7H71z" fill="#ba8f71"/><path d="M82 30h12" stroke="#ba8f71" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="49" r="4" fill="#819885"/></svg></span><span class="product-label"><b>Food &amp; drink</b><small>Bottles, cafés, new flavours</small></span><span class="product-arrow">↗</span></a>
+    <a class="product-card product-apparel" href="{{ url_for('studio.index',tab='campaign',category='apparel') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo',category='apparel') }}"><span class="product-illustration"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="m40 20 20 9 20-9 19 13-12 17-11-7v41H44V43l-11 7-12-17z" fill="#e5d9ea"/><path d="m43 22 17 10 17-10" fill="none" stroke="#9a7f9e" stroke-width="3" stroke-linejoin="round"/><path d="M60 33v49" stroke="#c3a6bd" stroke-width="2" stroke-dasharray="3 4"/><circle cx="60" cy="49" r="2" fill="#8f728e"/><circle cx="60" cy="61" r="2" fill="#8f728e"/></svg></span><span class="product-label"><b>Clothing &amp; craft</b><small>Labels, textiles, makers</small></span><span class="product-arrow">↗</span></a>
+    <a class="product-card product-gifts" href="{{ url_for('studio.index',tab='campaign',category='hampers') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo',category='hampers') }}"><span class="product-illustration"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M24 45h72v42H24z" fill="#e8d2ba"/><path d="M19 38h82v14H19z" fill="#c49b78"/><path d="M60 38c-26 0-28-25-14-25 9 0 14 15 14 25Zm0 0c26 0 28-25 14-25-9 0-14 15-14 25Z" fill="#9a879e"/><path d="M57 53h6v34h-6z" fill="#b17f65"/><path d="M34 59h14m-14 8h14" stroke="#b99577" stroke-width="3" stroke-linecap="round"/><path d="M73 65h12" stroke="#9c8476" stroke-width="3" stroke-linecap="round"/></svg></span><span class="product-label"><b>Gifting &amp; hampers</b><small>Festive edits, thoughtful bundles</small></span><span class="product-arrow">↗</span></a>
+  </div>
+</section>
+<section class="brand-strip"><span>ONE FLOW. YOUR BRAND. YOUR AUDIENCE.</span><div><b>PLAN</b><i>·</i><b>CREATE</b><i>·</i><b>LEARN</b></div></section>
+<section class="section-block" id="features">
+  <div class="section-heading"><span class="eyebrow">LESS TAB-HOPPING, MORE MOMENTUM</span><h2>Everything in its right place.</h2><p>A focused toolkit to take an idea from first thought to clear next step.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon purple">▦</div><span class="card-index">01 — PLAN &amp; LEARN</span><h3>One home for every campaign</h3><p>Keep goals, channels, timelines, and manually logged results together. See the signals without a maze of dashboards.</p><a href="{{ url_for('workspace.index') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo') }}">See your workspace <span>↗</span></a></article>
+    <article class="feature-card feature-highlight"><div class="feature-icon peach">✳</div><span class="card-index">02 — YOUR BUSINESS, REMEMBERED</span><h3>A brand guide that stays yours</h3><p>Save what you do, how you sound, and your color and image direction. Marc AI carries that context into new drafts.</p><a href="{{ url_for('workspace.index',tab='brand') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo') }}">Shape your brand notes <span>↗</span></a></article>
+    <article class="feature-card"><div class="feature-icon green">⌁</div><span class="card-index">03 — MAKE &amp; SHARE</span><h3>Turn a brief into a visual set</h3><p>Explore social posts and carousels, add a product photo, then download JPG slides or a shareable PDF.</p><a href="{{ url_for('studio.index',tab='content') if g.user and g.user.role == 'company_user' else url_for('admin.index') if g.user else url_for('main.demo') }}">Explore the creative studio <span>↗</span></a></article>
+  </div>
+</section>
+<section class="closing-cta" id="how"><div><span class="eyebrow">A THOUGHTFUL START FOR ANY BUSINESS</span><h2>Your next idea,<br>in your own style.</h2><p>Try the sample workspace. Explore freely; no API key needed.</p></div><a class="button button-light button-large" href="{{ (url_for('admin.index') if g.user.role == 'admin' else url_for('workspace.index')) if g.user else url_for('main.demo') }}">{{ 'Open workspace' if g.user and g.user.role == 'company_user' else 'Open admin' if g.user else 'Start creating' }} <span>↗</span></a></section>
+<footer class="public-footer"><a class="brand" href="{{ url_for('main.landing') }}"><span class="brand-icon">m</span><span>Marc AI</span></a><span>Marketing AI for small teams.</span><span>© Marc AI</span></footer>
+{% endblock %}
