@@ -116,7 +116,9 @@ Requirements: Python 3.10+ and a running MySQL server.
    flask --app app run --debug
    ```
 
-   Visit <http://127.0.0.1:5000>. Choose **Explore demo** to enter the seeded workspace without signing in.
+   Visit 
+   < https://marc-ai-7uop.onrender.com >
+   Choose **Explore demo** to enter the seeded workspace without signing in.
 
 ## GPT, Gemini, Claude, and Perplexity
 
